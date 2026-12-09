@@ -92,8 +92,8 @@ The tests check the two early exits without calling an LLM: a stand-in model ret
 | File | What happens |
 |---|---|
 | `test_pii_email.csv` | `email` is flagged; the run stops before cleaning. |
-| `test_pii_mixed.csv` | `Phone Number` and `SSN` are flagged; the run stops before cleaning. `customer_name` isn't flagged. |
-| `test_pii_name_only.csv` | Nothing is flagged, so the run goes on. The guardrail has no pattern for names, and it checks column names only, not values. |
+| `test_pii_mixed.csv` | `customer_name`, `Phone Number`, and `SSN` are flagged; the run stops before cleaning. |
+| `test_pii_name_only.csv` | `customer_name` is flagged; the run stops before cleaning. The starter's patterns had nothing for names, so I added two: a column called just `name`, and names such as `first_name` or `customer_name`. Columns such as `product_name` still pass. The guardrail checks column names only, not values. |
 | 10 cafe rows, forced cleaning failure | Cleaning ends with an error, and the EDA is skipped. |
 
 Two deliberately messy files are for trying the full pipeline by hand with the real LLM:

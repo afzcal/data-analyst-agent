@@ -12,6 +12,7 @@ import pytest
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
 from data_analyst_agent import DataAnalystAgent
+from data_analyst_agent.guardrails import check_pii_columns
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -33,7 +34,8 @@ def run(csv_path):
     "file_name, flagged",
     [
         ("test_pii_email.csv", ["email"]),
-        ("test_pii_mixed.csv", ["Phone Number", "SSN"]),
+        ("test_pii_mixed.csv", ["customer_name", "Phone Number", "SSN"]),
+        ("test_pii_name_only.csv", ["customer_name"]),
     ],
 )
 def test_pii_columns_stop_the_pipeline_before_cleaning(file_name, flagged):
@@ -44,11 +46,11 @@ def test_pii_columns_stop_the_pipeline_before_cleaning(file_name, flagged):
     assert agent.get_eda_summary() is None
 
 
-def test_a_name_column_alone_gets_past_the_guardrail():
-    # Known gap: the guardrail's patterns have no rule for names.
-    agent = run(DATA / "test_pii_name_only.csv")
-    assert agent.get_pii_flags() == []
-    assert agent.response["cleaning_response"] != {}
+def test_name_patterns_catch_people_but_not_products():
+    people = ["name", "Name", "customer_name", "First Name", "last-name", "fullname", "surname", "username"]
+    things = ["product_name", "item_name", "store_name", "file_name", "Item", "Transaction ID"]
+    assert check_pii_columns(people) == people
+    assert check_pii_columns(things) == []
 
 
 def test_failed_cleaning_skips_the_eda(tmp_path):

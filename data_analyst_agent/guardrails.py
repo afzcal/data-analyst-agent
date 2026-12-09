@@ -16,6 +16,10 @@ PII_PATTERNS = [
     r"dob",
     r"national.?id",
     r"tax.?id",
+    # People's names: a column called just "name", or one naming whose name it is.
+    # Targeted so product_name, item_name, and store_name still pass.
+    r"^name$",
+    r"(first|last|middle|full|given|family|sur|customer|client|contact|person|user|employee|patient|member)[\s_.-]?name",
 ]
 
 _PII_RE = re.compile("|".join(PII_PATTERNS), re.IGNORECASE)
