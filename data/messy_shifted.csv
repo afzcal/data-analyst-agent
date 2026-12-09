@@ -1,0 +1,34 @@
+order_id,store,mixed_value,amount,event_time,notes
+O-001,Downtown,42,12,2024-03-05 14:22:31.123,
+O-002,Airport,see notes,$12,03/06/2024 2:22 PM,"late, refunded"
+O-003,Mall,2024-03-05 14:22:31,seven,2024-03-05,ok
+O-004,Downtown,,"""twelve""",2024-03-07 09:15:00,
+O-005,Airport,NaN,Twelve Dollars,1709648551123,card declined
+O-006,Mall,17,"""12""",,
+O-007,Downtown,n/a, 12 ,2024-03-05T14:22:31Z,VIP
+O-008,Airport,3.5,0,2024-03-05 14:22,
+O-009,Mall,unknown,12.50,"""1709734951""",duplicate?
+O-010,Downtown,2024/03/06,"""7.25""","""2024-03-05""",
+O-011,Airport,-8,twelve,"Mar 7, 2024",ok
+O-012,Mall,N/A,"1,200",1709648551,
+O-013,Downtown,42,12,2024-03-05 14:22:31.123,
+O-014,Airport,see notes,$12,03/06/2024 2:22 PM,"late, refunded"
+O-015,Mall,2024-03-05 14:22:31,seven,2024-03-05,ok
+O-016,Downtown,,"""twelve""",2024-03-07 09:15:00,
+O-017,Airport,NaN,Twelve Dollars,1709648551123,card declined
+O-018,Mall,17,"""12""",,
+O-019,Downtown,n/a, 12 ,2024-03-05T14:22:31Z,VIP
+O-020,Airport,3.5,0,2024-03-05 14:22,
+O-021,Mall,unknown,12.50,"""1709734951""",duplicate?
+O-022,Downtown,2024/03/06,"""7.25""","""2024-03-05""",
+O-023,Airport,-8,twelve,"Mar 7, 2024",ok
+O-024,Mall,N/A,"1,200",1709648551,
+O-025,Downtown,42,12,2024-03-05 14:22:31.123,
+O-026,Airport,see notes,$12,03/06/2024 2:22 PM,"late, refunded"
+O-027,Mall,2024-03-05 14:22:31,seven,2024-03-05,ok
+O-028,Downtown,,"""twelve""",2024-03-07 09:15:00,
+O-029,Airport,NaN,Twelve Dollars,1709648551123,card declined
+O-030,Mall,17,"""12""",,
+O-031,Airport 42,12,2024-03-08,ok
+O-032,Mall,seven 1709648551,2024-03-08 10:00
+O-033,Downtown,n/a,$15 2024-03-09
